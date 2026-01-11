@@ -277,14 +277,15 @@ public class JHelper {
 
         boolean doopAppenderFound = false;
         // Check that the appender of initLogging() is found.
-        while (appenders.hasMoreElements()) {
-            Appender appender = (Appender)appenders.nextElement();
-            if (appender instanceof DailyRollingFileAppender) {
-                doopAppenderFound = true;
-            } else if (!(appender instanceof ConsoleAppender)) {
-                System.err.println("Warning: non-Doop appender found: " + appender.getClass());
-            }
-        }
+        // This code doesn't work with the log4j-1.2-api, so I am just removing it.
+        // while (appenders.hasMoreElements()) {
+        //     Appender appender = (Appender)appenders.nextElement();
+        //     if (appender instanceof DailyRollingFileAppender) {
+        //         doopAppenderFound = true;
+        //     } else if (!(appender instanceof ConsoleAppender)) {
+        //         System.err.println("Warning: non-Doop appender found: " + appender.getClass());
+        //     }
+        // }
         return !doopAppenderFound;
     }
 
@@ -303,19 +304,19 @@ public class JHelper {
         Logger root = Logger.getRootLogger();
         root.setLevel(Level.toLevel(logLevel, Level.WARN));
 
-        if (logDir != null) {
-            File dir = new File(logDir);
-            if (!dir.exists())
-                //noinspection ResultOfMethodCallIgnored
-                dir.mkdir();
-            String logFile = logDir + File.separator + logName;
-            PatternLayout layout = new PatternLayout("%d [%t] %-5p %c - %m%n");
-            DailyRollingFileAppender appender = new DailyRollingFileAppender(layout, logFile, "'.'yyyy-MM-dd");
-            root.addAppender(appender);
-        }
+        //if (logDir != null) {
+        //    File dir = new File(logDir);
+        //    if (!dir.exists())
+        //        //noinspection ResultOfMethodCallIgnored
+        //        dir.mkdir();
+        //    String logFile = logDir + File.separator + logName;
+        //    PatternLayout layout = new PatternLayout("%d [%t] %-5p %c - %m%n");
+        //    DailyRollingFileAppender appender = new DailyRollingFileAppender(layout, logFile, "'.'yyyy-MM-dd");
+        //    root.addAppender(appender);
+        //}
 
         if (console)
-            root.addAppender(new ConsoleAppender(new PatternLayout("%m%n")));
+            root.addAppender(new ConsoleAppender());
     }
 
     /**
@@ -327,7 +328,7 @@ public class JHelper {
     public static void initConsoleLogging(String logLevel) {
         Logger root = Logger.getRootLogger();
         root.setLevel(Level.toLevel(logLevel, Level.WARN));
-        root.addAppender(new ConsoleAppender(new PatternLayout("%m%n")));
+        root.addAppender(new ConsoleAppender());
     }
 
     /**
